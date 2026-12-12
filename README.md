@@ -4,7 +4,7 @@
 
 纸面有极细的颗粒，左侧两个装订孔让这张纸像活页；换页时新内容按页码方向从右或从左进入，运行页头的页码会跳一下。
 
-纯静态站点，无框架、无构建步骤，可直接部署到 GitHub Pages。
+纯静态站点，无框架、无构建步骤，可直接部署到 GitHub Pages。线上地址：https://isabella-hli.github.io/
 
 ## 目录
 
@@ -51,6 +51,17 @@ start.cmd       双击启动本地预览
 - **加下载文件**：放进 `downloads/`，用 `<a class="deliverable">` 链接；旧版简历 PDF 含手机号和旧邮箱，所以没有放到页面上，要放的话先用现在的邮箱重做一版。
 
 ## 部署到 GitHub Pages
+
+当前已部署在 **https://isabella-hli.github.io/**（仓库 `Isabella-hli/Isabella-hli.github.io`，`main` 分支根目录）。之后改完文件，提交并推送到 `main`，Pages 会自动重新发布：
+
+```bash
+cd D:/work/portfolio-site
+git add .
+git commit -m "update"
+git push
+```
+
+下面是第一次部署时的完整步骤，留作参考。
 
 ### 方式一：个人主页仓库（链接最短，推荐）
 
