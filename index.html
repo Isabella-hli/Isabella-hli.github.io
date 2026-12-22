@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>黄丽 · 个人档案</title>
-<meta name="description" content="黄丽，环境工程与经济学本科，哈工大深圳计算机第二学位在读。兼职教初高中理科，在做课笺；在学 AI，想找一份能接触真实业务的实习。">
+<meta name="description" content="黄丽，环境工程与经济学本科，哈工大深圳计算机第二学位在读。兼职教初高中理科，做了课笺与评点；在学 AI，想找一份能接触真实业务的实习。">
 <meta property="og:title" content="黄丽 · 个人档案">
 <meta property="og:description" content="环境工程 / 经济学 / 计算机。在读、在做、在找。">
 <meta property="og:type" content="website">
@@ -91,7 +91,7 @@
             </div>
             <p class="cover-en">HUANG&nbsp;LI</p>
 
-            <p class="cover-lead">本科读环境工程和经济学，现在在哈工大深圳读计算机第二学位。兼职带初高中理科，也在把课笺做完。</p>
+            <p class="cover-lead">本科读环境工程和经济学，现在在哈工大深圳读计算机第二学位。兼职带初高中理科，做了课笺和评点两个小工具。</p>
             <p class="cover-now"><span>现在</span>在学 AI，想尽快找一份能接触真实业务的实习。</p>
 
             <a class="cover-start" href="#now" data-view="now">从「在做的事」开始 <span aria-hidden="true">→</span></a>
@@ -106,7 +106,7 @@
             </a>
             <a class="idx-row" href="#now" data-view="now">
               <span class="idx-num">02</span>
-              <span class="idx-body"><span class="idx-label">在做</span><span class="idx-desc">课笺，和正在找的实习</span></span>
+              <span class="idx-body"><span class="idx-label">在做</span><span class="idx-desc">课笺、评点，和正在找的实习</span></span>
               <span class="idx-arrow" aria-hidden="true">→</span>
             </a>
             <a class="idx-row" href="#contact" data-view="contact">
@@ -125,7 +125,7 @@
 
         <div class="cover-meta">
           <div><p class="k">现在</p><p class="v">计算机第二学位 · 在读</p></div>
-          <div><p class="k">在做</p><p class="v">课笺 · AI 讲义工作台</p></div>
+          <div><p class="k">在做</p><p class="v">课笺、评点 · 两个小工具</p></div>
           <div><p class="k">想找</p><p class="v">AI 相关实习</p></div>
           <div><p class="k">常驻</p><p class="v">深圳</p></div>
         </div>
@@ -238,7 +238,7 @@
         <header class="view-head">
           <p class="view-kicker">02 / NOW</p>
           <h2 id="now-title">在做的事</h2>
-          <p class="view-lead">现在主要在读计算机、学 AI。课笺是这段时间做得最完整的一件事，也是我最想拿出来讲的。</p>
+          <p class="view-lead">现在主要在读计算机、学 AI。课笺和评点是我这段时间做的两件东西，也是我最想拿出来讲的。</p>
         </header>
 
         <div class="now-status">
@@ -258,6 +258,11 @@
               <div><dt>用户</dt><dd>初高中老师</dd></div>
               <div><dt>关键词</dt><dd>教育 AI · 备课</dd></div>
             </dl>
+            <div class="proj-actions">
+              <a class="btn-ink" href="demo/kejian/">打开离线演示 <span aria-hidden="true">→</span></a>
+              <a class="btn-line" href="https://github.com/Isabella-hli/kejian-teacher-agent" target="_blank" rel="noopener">GitHub 仓库 <span aria-hidden="true">↗</span></a>
+              <a class="btn-line" href="https://github.com/Isabella-hli/kejian-teacher-agent/blob/main/docs/kejian-portfolio.pdf" target="_blank" rel="noopener">作品集 PDF（14 页） <span aria-hidden="true">↗</span></a>
+            </div>
           </header>
 
           <div class="case-block">
@@ -445,6 +450,142 @@
               </a>
               <a class="deliverable" href="downloads/kejian-prd.pdf" target="_blank" rel="noopener">
                 <span class="deliv-k">PDF</span><span class="deliv-v">产品需求文档 PRD</span><span class="deliv-a" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section class="project" aria-labelledby="project-pindian-title">
+          <header class="project-head">
+            <p class="proj-kicker">一个人做的小工具 · 2026.12</p>
+            <h3 id="project-pindian-title"><span class="t-lead">评点：</span>把一堆评论，变成说得清来源的洞察</h3>
+            <p class="proj-lead">课笺之后，我想做一个和备课无关的题目，练 AI 产品里更通用的一件事：让模型的输出可以被验证、被算数。评点把应用商店里的评论逐条标成 8 个字段、过滤噪声，再由程序按固定口径聚合出问题排行、用户原声和改进建议。数据来自拼多多、淘宝、京东的公开评论，评测集、四轮提示词迭代和真实运行记录都放在仓库里。</p>
+            <dl class="proj-meta">
+              <div><dt>角色</dt><dd>需求 · 评测 · 独立开发</dd></div>
+              <div><dt>形态</dt><dd>本机网页工具 + 命令行</dd></div>
+              <div><dt>数据</dt><dd>应用商店公开评论 1500 条</dd></div>
+              <div><dt>关键词</dt><dd>用户洞察 · 评测迭代</dd></div>
+            </dl>
+            <div class="proj-actions">
+              <a class="btn-ink" href="demo/pindian/">打开离线演示 <span aria-hidden="true">→</span></a>
+              <a class="btn-line" href="https://github.com/Isabella-hli/pindian" target="_blank" rel="noopener">GitHub 仓库 <span aria-hidden="true">↗</span></a>
+              <a class="btn-line" href="https://github.com/Isabella-hli/pindian/blob/main/docs/portfolio/pindian-portfolio.pdf" target="_blank" rel="noopener">作品集 PDF（12 页） <span aria-hidden="true">↗</span></a>
+            </div>
+          </header>
+
+          <div class="case-block">
+            <div class="block-head">
+              <p class="block-kicker">01 / 为什么做</p>
+              <h4>用模型读评论不稀奇，难的是结论能追溯</h4>
+            </div>
+            <p class="case-quote">“不少团队已经在用大模型看评论。真正卡人的不是能不能读，而是读完以后：这个结论来自哪几条原声，噪声有没有混进来，换一次运行数字会不会变。”</p>
+            <div class="pain-grid">
+              <article class="pain">
+                <p class="pain-num">01</p>
+                <h5>噪声把真问题淹了</h5>
+                <p>公开评论里混着广告软文、水军、纯辱骂，还有星级和内容对不上的。不先分开，问题排行就会被带偏。</p>
+              </article>
+              <article class="pain">
+                <p class="pain-num">02</p>
+                <h5>结论说不清来源</h5>
+                <p>“用户最不满的是售后”——凭什么？每条主诉、每句引用、每个比例，都应该能回到原文那一条。</p>
+              </article>
+              <article class="pain">
+                <p class="pain-num">03</p>
+                <h5>换个说法就换个数</h5>
+                <p>让模型直接汇总，每次生成的分类和比例都可能不一样。哪些交给模型判断、哪些交给程序算，得先定清楚。</p>
+              </article>
+              <article class="pain pain-insight">
+                <p class="pain-num">我的判断</p>
+                <h5>模型只做判断，排行交给代码</h5>
+                <p>模型逐条标注并写改进建议；校验、重试、计数、排行、挑原声全部由程序按固定口径算，同一份输入结果可复现。</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="case-block">
+            <div class="block-head">
+              <p class="block-kicker">02 / 怎么做</p>
+              <h4>一条评论，过 8 个字段和 8 条校验</h4>
+            </div>
+            <div class="decision-grid">
+              <article class="decision">
+                <p class="decision-num">01</p>
+                <h5>13 个主类别：痛点、好评、噪声分开</h5>
+                <p>C1–C11 是痛点类别，P 是无痛点好评，N 是广告、水军、纯辱骂等非有效噪声；每条评论还要给出次要类别、主诉、情绪、责任方和可改进性。</p>
+              </article>
+              <article class="decision">
+                <p class="decision-num">02</p>
+                <h5>引用必须逐字来自原文</h5>
+                <p>主诉 25 字以内，原文引用 30 字以内且必须逐字出现在评论里；程序校验不过就带着原因重试，最多 2 次，仍失败记为处理失败而不是硬凑。</p>
+              </article>
+              <article class="decision">
+                <p class="decision-num">03</p>
+                <h5>噪声不进排行</h5>
+                <p>广告、水军、纯辱骂、无关内容单独归入噪声，不参与问题排行和占比；宁可留给人工看，也不让它们污染结论。</p>
+              </article>
+              <article class="decision">
+                <p class="decision-num">04</p>
+                <h5>先写规范，再写代码</h5>
+                <p>先写 spec 定目标与边界，再用 contract 冻结字段、校验、聚合口径和评测公式，最后才按模块实现；四层结构，Node 零 npm 依赖，63 项测试用假模型跑通。</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="case-block">
+            <div class="block-head">
+              <p class="block-kicker">03 / 评测与迭代</p>
+              <h4>同一批数据，先量基线，再谈效果</h4>
+            </div>
+            <p class="case-lead">自建 200 条分层评测集（AI 初标，待人工复核），把“裸模型直接答”和“流程版”放在同一模型、同一温度下对比，再按错误分析迭代了四轮提示词。</p>
+            <div class="results">
+              <div><p class="result-num">0.94</p><p class="result-k">主类别准确率（流程版 v4；裸模型基线 0.095）</p></div>
+              <div><p class="result-num">0.94</p><p class="result-k">噪声识别 F1（裸模型基线 0.379）</p></div>
+              <div><p class="result-num">1.0</p><p class="result-k">原声引用合规率（逐字取自原文）</p></div>
+              <div><p class="result-num">4 轮</p><p class="result-k">提示词迭代：0.855 → 0.87 → 0.925 → 0.94</p></div>
+            </div>
+            <p class="results-note">口径说明：评测集同时参与了错误分析、提示词迭代与选型，所以这里说的是“自建评测集上迭代调优”，不代表泛化能力；要更严格，需要一份未参与迭代的留出集。</p>
+          </div>
+
+          <div class="case-block">
+            <div class="block-head">
+              <p class="block-kicker">04 / 还没做好的地方</p>
+              <h4>剩下的错，反而最说明边界</h4>
+            </div>
+            <ul class="badcases">
+              <li class="badcase">
+                <div><p class="badcase-tag">问题 A</p><h5>说不清具体问题的笼统差评，被当成噪声</h5></div>
+                <p>C11（其他体验）与 N（噪声）的边界最弱，C11 召回只有 0.5；把边界写进提示词后从 0.455 提到 0.632，仍是最弱的一类。</p>
+              </li>
+              <li class="badcase">
+                <div><p class="badcase-tag">问题 B</p><h5>一条英文长评论，四轮都没过 30 字引用上限</h5></div>
+                <p>上限按字符算，中文 30 字够用，英文一整句就超了。改上限要升契约版本并重跑基线，这一轮没有动，作为已知限制留下来。</p>
+              </li>
+              <li class="badcase">
+                <div><p class="badcase-tag">问题 C</p><h5>规范靠人拍板：内容负面也是负面</h5></div>
+                <p>4、5 星但内容在吐槽的评论算不算痛点？试标时裁定“按内容判”，写进标注规范 v1.2 后才开始全量标注。</p>
+              </li>
+            </ul>
+          </div>
+
+          <div class="case-block">
+            <div class="block-head">
+              <p class="block-kicker">05 / 可以打开看</p>
+              <h4>先自己跑一遍，再看证据</h4>
+            </div>
+            <p class="case-lead">离线演示回放的是真实运行产物：示例 20 条评论，有效痛点 12、噪声 8、失败 0，可展开排行、看原声、导出 CSV 与 Markdown；它不调用模型，换自己的数据需要在本机运行完整版。</p>
+            <div class="deliverables">
+              <a class="deliverable" href="demo/pindian/">
+                <span class="deliv-k">DEMO</span><span class="deliv-v">离线交互演示（回放真实运行）</span><span class="deliv-a" aria-hidden="true">↗</span>
+              </a>
+              <a class="deliverable" href="https://github.com/Isabella-hli/pindian" target="_blank" rel="noopener">
+                <span class="deliv-k">CODE</span><span class="deliv-v">GitHub 仓库：源码、评测记录与四轮提示词对比</span><span class="deliv-a" aria-hidden="true">↗</span>
+              </a>
+              <a class="deliverable" href="https://github.com/Isabella-hli/pindian/blob/main/docs/portfolio/pindian-portfolio.pdf" target="_blank" rel="noopener">
+                <span class="deliv-k">PDF</span><span class="deliv-v">项目作品集（12 页）</span><span class="deliv-a" aria-hidden="true">↗</span>
+              </a>
+              <a class="deliverable" href="https://github.com/Isabella-hli/pindian/blob/main/docs/portfolio-shots/downloads/20261223-071659-085-report.md" target="_blank" rel="noopener">
+                <span class="deliv-k">MD</span><span class="deliv-v">一次真实运行的洞察报告（示例 20 条）</span><span class="deliv-a" aria-hidden="true">↗</span>
               </a>
             </div>
           </div>

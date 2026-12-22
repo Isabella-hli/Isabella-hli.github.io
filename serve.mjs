@@ -9,10 +9,15 @@ const types = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
+  ".mjs": "text/javascript; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
   ".png": "image/png",
   ".jpg": "image/jpeg",
   ".pdf": "application/pdf",
-  ".svg": "image/svg+xml"
+  ".svg": "image/svg+xml",
+  ".woff2": "font/woff2",
+  ".woff": "font/woff",
+  ".ttf": "font/ttf",
 };
 
 http
@@ -25,7 +30,7 @@ http
       res.writeHead(400).end("bad request");
       return;
     }
-    const file = path.resolve(root, "." + (urlPath === "/" ? "/index.html" : urlPath));
+    const file = path.resolve(root, "." + (urlPath === "/" ? "/index.html" : urlPath.endsWith("/") ? urlPath + "index.html" : urlPath));
     const rel = path.relative(root, file);
     if (rel.startsWith("..") || path.isAbsolute(rel)) {
       res.writeHead(403).end("forbidden");

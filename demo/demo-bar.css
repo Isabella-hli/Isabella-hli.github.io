@@ -1,0 +1,40 @@
+/* 两个离线演示页顶部的统一说明条，沿用个人主页的深绿/纸色 */
+.k-demo-bar,
+.pd-demo-bar {
+  background: #12241e;
+  color: #eef0e6;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  font-size: 13.5px;
+  line-height: 1.7;
+  border-bottom: 1px solid rgba(238, 240, 230, 0.16);
+  position: relative;
+  z-index: 50;
+}
+.k-demo-bar-inner,
+.pd-demo-bar-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  align-items: center;
+  justify-content: space-between;
+}
+.k-demo-bar p,
+.pd-demo-bar p { margin: 0; flex: 1 1 520px; color: #cfd8cf; }
+.k-demo-bar b,
+.pd-demo-bar b { color: #f5f6ee; }
+.k-demo-bar nav,
+.pd-demo-bar nav { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.k-demo-bar a,
+.pd-demo-bar a { color: #f5f6ee; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(178, 58, 42, 0.9); }
+.k-demo-bar a:hover,
+.pd-demo-bar a:hover { color: #ffffff; }
+
+/* 离线演示顶栏占了高度，课笺侧栏的 100vh 减去说明条高度，滚动后不遮挡 */
+.k-demo-bar + .app-shell .sidebar { height: calc(100vh - 68px); }
+
+@media (max-width: 720px) {
+  .k-demo-bar + .app-shell .sidebar { height: auto; position: static; }
+}

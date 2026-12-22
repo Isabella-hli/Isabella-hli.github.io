@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#172f2a">
+  <meta name="description" content="课笺教师工作台：从备课资料、大纲确认到排版讲义与一对一课后反馈的本地交互原型。">
+  <title>课笺 · 离线交互演示</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%2326756b'/%3E%3Cpath d='M12 10h16v22l-8-4-8 4z' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../demo-bar.css">
+  <script src="app.js" type="module"></script>
+</head>
+<body>
+  <div class="k-demo-bar" role="note">
+    <div class="k-demo-bar-inner">
+      <p><b>离线演示</b>　这是课笺的实际前端，未连接模型，沿用应用自带的离线演示模式：可以载入示例要求、编辑并确认大纲、用本地模板整理课后反馈；AI 大纲、讲义生成与 PDF 编译需在本机启动完整版（见<a href="https://github.com/Isabella-hli/kejian-teacher-agent" target="_blank" rel="noopener">GitHub 仓库</a>）。</p>
+      <nav aria-label="演示页面导航">
+        <a href="https://isabella-hli.github.io/#now">← 返回个人主页</a>
+        <a href="https://isabella-hli.github.io/demo/pindian/">评点演示</a>
+      </nav>
+    </div>
+  </div>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="工作台导航">
+      <a class="brand" href="./index.html" data-action="workspace" aria-label="课笺首页">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M9 5h14v23l-7-4-7 4V5Z" stroke="currentColor" stroke-width="2"/><path d="M13 11h6m-6 5h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <span><span class="brand-name">课笺</span><span class="brand-caption">让好教学，从容发生</span></span>
+      </a>
+      <div class="sidebar-label">教学空间</div>
+      <nav class="side-nav">
+        <button class="side-nav-item active" type="button" data-action="workspace"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>备课工作台</button>
+        <button class="side-nav-item" type="button" data-action="load-example"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 5.5C8 4 10 4 12 6c2-2 4-2 8-.5V20c-4-1.5-6-1.5-8 .5-2-2-4-2-8-.5V5.5Z"/><path d="M12 6v14"/></svg>体验圆的教学示例</button>
+        <button class="side-nav-item" type="button" data-action="help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4m0 3v1"/></svg>原型说明</button>
+      </nav>
+      <div class="sidebar-label">当前课程</div>
+      <div class="sidebar-project"><span class="project-dot"></span><div><div class="project-name" id="sidebar-project-name">未命名备课任务</div><div class="project-meta" id="sidebar-project-meta">从一份教学资料开始</div></div></div>
+      <div class="sidebar-bottom"><div class="avatar">栗</div><div class="profile-info"><strong>栗子老师的工作台</strong><span>本地体验 · 无需登录</span></div></div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <div class="breadcrumb">教学空间 <span>/</span> <strong>备课工作台</strong></div>
+        <div class="topbar-actions"><span class="badge badge-prototype" id="service-badge">本地工作台 · 检查服务中</span><button class="button ghost small" type="button" data-action="restart">重新开始</button></div>
+      </header>
+      <main class="main-content">
+        <div class="page-heading"><div><span class="eyebrow">TEACHER WORKSPACE</span><h1 id="page-title">把备课的时间，还给教学。</h1><p id="page-description">从手边的资料出发，让每一份讲义，都贴合这一次课堂。</p></div><div class="heading-actions"><button class="button secondary" type="button" data-action="help">使用说明 <span aria-hidden="true">↗</span></button></div></div>
+        <div class="prototype-banner" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-11v2"/></svg><div class="banner-text"><strong>模型只出结构化内容，排版交给程序。</strong> 上传时勾选一次同意，PDF 全部页面和图片会自动由视觉模型转写文字与公式（PDF 在本机渲染成图片，原文件不上传）；DOCX 在本机提取。确认大纲后按知识点自动配好资料原题（DOCX 插图直接沿用，缺图时可直接粘贴截图，或识别后重画）。AI 只写知识讲解与逐题解答，网页即时预览排版好的学生版、教师版（公式用 KaTeX），后台用 XeLaTeX 编译 PDF 与 .tex 供下载。</div></div>
+        <nav class="stepper" aria-label="备课流程" id="stepper"></nav>
+        <div id="stage"></div>
+      </main>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <dialog class="modal" id="help-dialog" aria-labelledby="help-title">
+    <div class="modal-head"><h2 id="help-title">课笺 · 本地工作台使用说明</h2><button type="button" class="icon-button" data-action="close-help" aria-label="关闭说明">×</button></div>
+    <div class="modal-body">
+      <p>双击项目中的 start.cmd 启动本地服务，再打开 http://127.0.0.1:4173。只打开 HTML 时保留离线演示，但不能解析文件或调用模型。</p>
+      <h3>现在可以使用</h3><ul><li>添加资料后自动读取：DOCX 正文在本机提取；勾选上传区的“自动识别”后，PDF 全部页面（本机渲染成图片，每批 8 页）与 PNG／JPG 自动发送给视觉模型，转写文字并把公式写成 LaTeX。未勾选时只用本机文字层或离线 OCR，公式不可靠。识别失败的文件可点“重试”。</li><li>核对、修正识别文字，填写要求；配置模型并授权后生成有出处摘录的大纲。</li><li>确认大纲后，系统按大纲为每个小知识点自动配好资料中的 1 道例题和 1 道练习，选题页按讲义效果显示完整题面、公式与原图（DOCX 插图直接沿用），可换题、改层次或移出；公式有误的题可“修订题面”（公式写成 $...$）。资料里没有原图的含图题，可直接上传或粘贴截图，裁剪后在本机插入讲义；也可选择授权视觉模型识别点、线、圆、角，用 TikZ 重画。讲义按“知识点讲解 → 例题 → 练习”编排；模型只返回结构化内容，网页即时预览学生版（无答案）与教师版（解答标注“请核对”），公式由 KaTeX 渲染；同时在后台用本机 XeLaTeX 编译 PDF，可下载 PDF、.tex 与含原图的源码包，编译失败不影响预览。</li><li>按考点记录掌握情况，配置模型后生成结构化的课后反馈草稿。</li></ul>
+      <h3>当前边界</h3><ul><li>视觉识别仍可能误读、漏字或编造几何关系，必须对照原件核对；几何图只作文字描述。单份资料识别文字上限 200000 字符，超出部分不保留并会提示。最多10份文件、单份20MB、PDF最多120页，资料合计600000字符，不自动截断。</li><li>只有点击生成并勾选授权，才发送资料文字、所选题目文字、名称、要求和课堂记录给已配置的模型服务；截图、原图与图形坐标不发送给文字模型。视觉识别在上传区一次同意后自动进行，图形识别需逐次确认，都可能产生费用。密钥仅留在服务端；取消请求不保证服务商停止计费。</li><li>题目按资料原文或老师修订的题面引用，出处校验只证明文字存在，不证明数学正确、引用相关或教学安排合理。解答由模型整理，必须人工核对；识别出的图形坐标只是示意，需核对点的位置与关系。</li><li>讲义 PDF 在本机服务内存中保留约 30 分钟，刷新页面后需重新生成；请及时下载 PDF 与 .tex。排版需要本机安装 TeX Live（含 ctex）。</li><li>课后反馈只整理老师逐项记录的熟练情况与补充说明，不虚构课堂表现，也不自动发送；未配置模型时改用本地模板。</li></ul>
+      <p class="privacy-note">请使用脱敏且有权使用的教学材料。编辑仅保留在当前页面，刷新或关闭后丢失，请先下载所需内容。模型服务商如何保存请求取决于其隐私政策。</p>
+    </div>
+    <div class="modal-actions"><button class="button primary" type="button" data-action="close-help">了解了，开始体验</button></div>
+  </dialog>
+  <dialog class="modal crop-modal" id="crop-dialog" aria-labelledby="crop-title">
+    <div class="modal-head"><h2 id="crop-title">截取原题插图</h2><button type="button" class="icon-button" data-action="close-crop" aria-label="关闭裁剪窗口">×</button></div>
+    <div class="modal-body">
+      <p class="tiny muted" id="crop-hint">拖动框选图形区域。</p>
+      <div class="crop-stage" id="crop-stage">
+        <img id="crop-image" alt="待裁剪的题目图片" draggable="false">
+        <div class="crop-box" id="crop-box">
+          <span data-handle="nw"></span><span data-handle="ne"></span><span data-handle="sw"></span><span data-handle="se"></span>
+        </div>
+      </div>
+      <p class="tiny muted">点击“直接插入讲义”仅在本机保留裁剪截图，不发送给模型，不需要下方授权；截图随 PDF 与源码包一起交付。</p>
+      <label class="checkbox"><input type="checkbox" id="crop-consent"><span>仅当选择“识别并重画”时：同意把这幅截图与题面文字发送给 <strong id="crop-consent-target">视觉模型</strong>，识别点、线、圆和角的结构，可能产生费用。</span></label>
+      <div id="crop-error" class="error-summary" role="alert" hidden></div>
+    </div>
+    <div class="modal-actions"><button class="button secondary" type="button" data-action="close-crop">取消</button><button class="button secondary" type="button" id="crop-confirm" data-action="confirm-crop" disabled>识别并重画（可选）</button><button class="button primary" type="button" id="crop-insert" data-action="insert-crop" disabled>直接插入讲义（本地）</button></div>
+  </dialog>
+  <input type="file" id="block-image-input" accept=".png,.jpg,.jpeg" class="visually-hidden">
+  <noscript>这个交互原型需要启用 JavaScript。原始讲义不会被修改。</noscript>
+</body>
+</html>

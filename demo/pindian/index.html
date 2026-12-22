@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>评点 · 离线交互演示</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="../demo-bar.css">
+</head>
+<body>
+  <div class="pd-demo-bar" role="note">
+    <div class="pd-demo-bar-inner">
+      <p><b>离线演示</b>　页面是评点的真实前端，结果回放自 2026-12-22 用 deepseek-chat 跑示例 20 条评论的真实产物，<b>不调用模型</b>；想换自己的数据，请在本机运行<a href="https://github.com/Isabella-hli/pindian" target="_blank" rel="noopener">完整版</a>。</p>
+      <nav aria-label="演示页面导航">
+        <a href="https://isabella-hli.github.io/#now">← 返回个人主页</a>
+        <a href="https://github.com/Isabella-hli/pindian" target="_blank" rel="noopener">GitHub 仓库</a>
+        <a href="https://isabella-hli.github.io/demo/kejian/">课笺演示</a>
+      </nav>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand">
+        <span class="brand-seal">评</span>
+        <h1>评点</h1>
+      </div>
+      <p class="tagline">把一批用户评论，变成<b>问题排行</b>、<b>原声证据</b>与<b>改进建议</b>。</p>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel input-panel" aria-labelledby="input-title">
+      <div class="panel-head">
+        <h2 id="input-title"><span class="step">01</span> 输入评论</h2>
+        <p class="hint">演示固定回放「示例数据 eval_200 · 前 20 条 · pipeline 模式」；输入方式在演示中不可切换。</p>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab is-active" data-tab="sample" role="tab" aria-selected="true">示例数据</button>
+        <button class="tab" data-tab="paste" role="tab" aria-selected="false">粘贴文本</button>
+        <button class="tab" data-tab="upload" role="tab" aria-selected="false">上传 CSV</button>
+      </div>
+
+      <div class="tab-panels">
+        <div class="tab-panel is-active" id="panel-sample" role="tabpanel">
+          <div class="field-row">
+            <label class="field">
+              <span>示例集</span>
+              <select id="sample-select">
+                <option value="eval_200" selected>eval_200（评测集 200 条）</option>
+              </select>
+            </label>
+            <label class="field field-narrow">
+              <span>条数</span>
+              <input id="sample-limit" type="number" min="1" max="2000" step="1" value="20" readonly>
+            </label>
+          </div>
+          <p class="hint">默认取 20 条，方便快速跑通并查看报告。</p>
+        </div>
+
+        <div class="tab-panel" id="panel-paste" role="tabpanel">
+          <label class="field">
+            <span>评论文本（每行一条，或粘贴含 <code>review_id,content</code> 表头的 CSV）</span>
+            <textarea id="paste-text" rows="6" disabled placeholder="离线演示不接收输入；请在本机运行完整版"></textarea>
+          </label>
+        </div>
+
+        <div class="tab-panel" id="panel-upload" role="tabpanel">
+          <label class="field">
+            <span>选择 CSV 文件（表头需包含 <code>review_id</code> 与 <code>content</code>，大小写不敏感）</span>
+            <input id="csv-file" type="file" accept=".csv,text/csv" disabled>
+          </label>
+          <p class="hint" id="upload-info">离线演示不接收上传；请在本机运行完整版。</p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <label class="field field-inline">
+          <span>运行模式</span>
+          <select id="mode-select">
+            <option value="pipeline" selected>完整流程（pipeline）</option>
+          </select>
+        </label>
+        <button id="submit-btn" class="btn btn-primary">开始分析</button>
+      </div>
+      <p id="form-error" class="error-line" hidden></p>
+    </section>
+
+    <section class="panel progress-panel" id="progress-panel" aria-labelledby="progress-title" hidden>
+      <div class="panel-head">
+        <h2 id="progress-title"><span class="step">02</span> 分析进度</h2>
+        <p class="hint" id="progress-status">准备中…</p>
+      </div>
+      <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
+        <i id="progress-fill"></i>
+      </div>
+      <p class="progress-text" id="progress-text">0 / 0</p>
+    </section>
+
+    <section class="panel report-panel" id="report-panel" aria-labelledby="report-title" hidden>
+      <div class="panel-head panel-head-row">
+        <div>
+          <h2 id="report-title"><span class="step">03</span> 洞察报告</h2>
+          <p class="hint" id="report-meta"></p>
+        </div>
+        <div class="export-actions">
+          <button id="export-csv" class="btn btn-ghost">导出 CSV</button>
+          <button id="export-md" class="btn btn-ghost">导出 Markdown</button>
+        </div>
+      </div>
+
+      <div class="overview" id="overview"></div>
+
+      <h3 class="section-title">问题排行</h3>
+      <p class="hint">按痛点评论条数排序；点击任一行展开典型主诉、用户原声与改进建议。</p>
+      <div class="issue-list" id="issue-list"></div>
+
+      <h3 class="section-title">已过滤噪声 <span class="count-chip" id="noise-count">0</span></h3>
+      <div id="noise-samples" class="noise-list"></div>
+
+      <h3 class="section-title">处理失败 <span class="count-chip" id="failure-count">0</span></h3>
+      <div id="failure-list" class="failure-list"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>评点 · 本地评论洞察工具 · 模型输出不等于事实，请结合原文复核。</p>
+  </footer>
+
+  <script src="./demo-adapter.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
