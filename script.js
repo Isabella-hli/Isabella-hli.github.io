@@ -2,6 +2,7 @@
   "use strict";
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
 
   /* ---------------------------------------------------------
      页面切换
@@ -22,15 +23,76 @@
   var tabLinks = Array.prototype.slice.call(document.querySelectorAll(".tabs [data-view]"));
   var tabsNav = document.querySelector(".tabs");
   var pageNum = document.getElementById("sh-page");
+  var projectLinks = Array.prototype.slice.call(document.querySelectorAll("[data-project-jump]"));
+  var projectSections = Array.prototype.slice.call(document.querySelectorAll(".project"));
+  var projectJump = document.querySelector(".project-jump");
   var current = null;
 
+  function projectFromHash() {
+    var parts = window.location.hash.replace(/^#/, "").toLowerCase().split("/");
+    return parts[0] === "now" && projectSections.some(function (section) {
+      return section.id === parts[1];
+    }) ? parts[1] : null;
+  }
+
   function nameFromHash() {
-    var raw = window.location.hash.replace(/^#/, "").toLowerCase();
+    var raw = window.location.hash.replace(/^#/, "").toLowerCase().split("/")[0];
     return meta.hasOwnProperty(raw) ? raw : "index";
   }
 
   function orderOf(name) {
     return parseInt(meta[name].num, 10);
+  }
+
+  function offsetInDocument(element) {
+    var top = 0;
+    while (element) {
+      top += element.offsetTop;
+      element = element.offsetParent;
+    }
+    return top;
+  }
+
+  function scrollToProject(id, smooth) {
+    var target = document.getElementById(id);
+    if (!target || !projectJump || views.now.hidden) return;
+    var jumpTop = parseFloat(window.getComputedStyle(projectJump).top) || 0;
+    var offset = jumpTop + projectJump.offsetHeight + 18;
+    var top = offsetInDocument(target) - offset;
+    window.scrollTo({
+      top: Math.max(0, top),
+      behavior: smooth && !reduceMotion ? "smooth" : "auto"
+    });
+  }
+
+  function setActiveProject(id) {
+    projectLinks.forEach(function (link) {
+      var active = link.getAttribute("data-project-jump") === id;
+      link.classList.toggle("is-active", active);
+      if (active) {
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  }
+
+  function updateActiveProject() {
+    if (current !== "now" || !projectJump || !projectSections.length) return;
+    var marker = projectJump.getBoundingClientRect().bottom + 32;
+    var active = projectSections[0].id;
+    projectSections.forEach(function (section) {
+      if (section.getBoundingClientRect().top <= marker) active = section.id;
+    });
+    setActiveProject(active);
+  }
+
+  function focusProject(id) {
+    var target = document.getElementById(id);
+    var heading = target && target.querySelector("h3");
+    if (!heading) return;
+    if (!heading.hasAttribute("tabindex")) heading.setAttribute("tabindex", "-1");
+    heading.focus({ preventScroll: true });
   }
 
   function centerTab(tab) {
@@ -88,12 +150,16 @@
     })[0];
     centerTab(activeTab);
 
-    if (options.scroll !== false) {
+    if (options.project) {
+      window.requestAnimationFrame(function () {
+        scrollToProject(options.project, Boolean(options.smoothProject));
+      });
+    } else if (options.scroll !== false) {
       window.scrollTo(0, 0);
     }
 
     if (options.focus) {
-      var heading = views[name] && views[name].querySelector("h1, h2");
+      var heading = options.project && views[name].querySelector("#" + options.project + " h3") || views[name].querySelector("h1, h2");
       if (heading) {
         if (!heading.hasAttribute("tabindex")) heading.setAttribute("tabindex", "-1");
         heading.focus({ preventScroll: true });
@@ -101,10 +167,30 @@
     }
 
     current = name;
+    updateActiveProject();
   }
 
   document.addEventListener("click", function (e) {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+
+    var projectLink = e.target.closest("[data-project-jump]");
+    if (projectLink) {
+      e.preventDefault();
+      var project = projectLink.getAttribute("data-project-jump");
+      var projectHash = "#now/" + project;
+      if (window.location.hash !== projectHash) {
+        window.history.pushState({ view: "now", project: project }, "", projectHash);
+      }
+      if (current !== "now") {
+        render("now", { animate: true, focus: true, project: project, smoothProject: true });
+      } else {
+        scrollToProject(project, true);
+        focusProject(project);
+        setActiveProject(project);
+      }
+      return;
+    }
+
     var link = e.target.closest("[data-view]");
     if (!link) return;
     var name = link.getAttribute("data-view");
@@ -122,10 +208,35 @@
   });
 
   window.addEventListener("popstate", function () {
-    render(nameFromHash(), { animate: true, focus: true });
+    render(nameFromHash(), {
+      animate: true,
+      focus: true,
+      project: projectFromHash(),
+      smoothProject: true
+    });
   });
 
-  render(nameFromHash(), { animate: false, focus: false, scroll: false });
+  render(nameFromHash(), {
+    animate: false,
+    focus: false,
+    scroll: false,
+    project: projectFromHash()
+  });
+
+  var scrollQueued = false;
+  window.addEventListener("scroll", function () {
+    if (scrollQueued) return;
+    scrollQueued = true;
+    window.requestAnimationFrame(function () {
+      updateActiveProject();
+      scrollQueued = false;
+    });
+  }, { passive: true });
+  window.addEventListener("resize", updateActiveProject);
+  window.addEventListener("load", function () {
+    var project = projectFromHash();
+    if (project && current === "now") scrollToProject(project, false);
+  });
 
   window.requestAnimationFrame(function () {
     document.body.classList.add("is-ready");

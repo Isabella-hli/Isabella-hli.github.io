@@ -812,7 +812,88 @@ h1, h2, h3, h4, h5, p, dl, dd, dt, figure { margin: 0; }
   letter-spacing: 0.03em;
 }
 
-.project { margin-top: clamp(44px, 6vw, 64px); }
+.project-jump {
+  position: sticky;
+  top: calc(var(--topbar-h) + 50px);
+  z-index: 15;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 22px;
+  margin-top: 22px;
+  padding: 9px 14px;
+  background: linear-gradient(180deg, #f3f5eb 0%, #eef0e6 100%);
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
+  box-shadow: 0 12px 20px -22px rgba(0, 0, 0, 0.7);
+}
+
+.project-jump-k {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+  color: var(--ink-2);
+}
+
+.project-jump-k span:last-child { color: var(--muted); }
+
+.project-jump-links {
+  display: flex;
+  gap: 8px;
+}
+
+.project-jump-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px 6px;
+  border: 1px solid transparent;
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  color: var(--ink-2);
+  text-decoration: none;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s;
+}
+
+.project-jump-links a:hover {
+  color: var(--seal);
+  background: rgba(178, 58, 42, 0.045);
+}
+
+.project-jump-links a.is-active {
+  color: var(--ink);
+  background: rgba(178, 58, 42, 0.06);
+  border-color: var(--rule);
+  box-shadow: inset 0 -2px 0 var(--seal);
+}
+
+.project-jump-num {
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--seal);
+}
+
+.project-jump-note {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+.project {
+  margin-top: clamp(44px, 6vw, 64px);
+  scroll-margin-top: calc(var(--topbar-h) + 130px);
+}
 
 .proj-kicker {
   font-family: var(--mono);
@@ -1794,6 +1875,17 @@ h1, h2, h3, h4, h5, p, dl, dd, dt, figure { margin: 0; }
   .now-status > div { border-left: 0; border-top: 1px solid var(--rule); }
   .now-status > div:first-child { border-top: 0; }
 
+  .project-jump {
+    top: calc(var(--topbar-h) + 65px);
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 12px;
+    padding: 8px 10px;
+  }
+  .project-jump-k span:last-child,
+  .project-jump-note { display: none; }
+  .project-jump-links a { padding: 5px 10px 6px; }
+  .project { scroll-margin-top: calc(var(--topbar-h) + 135px); }
+
   .proj-meta { grid-template-columns: 1fr 1fr; row-gap: 16px; }
   .proj-meta > div:nth-child(odd) { border-left: 0; padding-left: 0; }
 
@@ -1851,6 +1943,10 @@ h1, h2, h3, h4, h5, p, dl, dd, dt, figure { margin: 0; }
 
   .sheet { margin: 10px 8px 0; padding: 0 18px 48px; }
   .tabs { padding: 9px 12px; }
+
+  .project-jump { grid-template-columns: 1fr; }
+  .project-jump-k { display: none; }
+  .project-jump-links a { flex: 1; justify-content: center; padding: 5px 8px 6px; }
 
   .cover-name { font-size: clamp(78px, 23vw, 110px); }
   .seal { width: clamp(80px, 22vw, 100px); }
